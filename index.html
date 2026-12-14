@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quote Generator</title>
+    <link rel="icon" type="image/jpeg" href="images.jpg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button id="favToggle" class="fav-toggle" type="button">
+      ♡ Favorites (<span id="favCount">0</span>)
+    </button>
+
+    <main class="card">
+      <div class="logo" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+          />
+          <path
+            d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+          />
+        </svg>
+      </div>
+      <h1>Quote Generator</h1>
+      <p class="subtitle">Find inspiration based on your keyword</p>
+      <p class="hint">
+        Search by topic tags like: wisdom, success, life, love, friendship
+      </p>
+
+      <form id="searchForm" class="search">
+        <input
+          id="keyword"
+          type="text"
+          placeholder="Enter a keyword (e.g., wisdom, success, life)"
+          aria-label="Topic or author"
+          autocomplete="off"
+        />
+        <button type="submit">Generate</button>
+      </form>
+
+      <button id="randomBtn" class="link" type="button">
+        Or get a random quote
+      </button>
+
+      <p id="status" class="status" role="status"></p>
+
+      <section id="result" class="quote" hidden>
+        <button
+          id="copyBtn"
+          class="quote-text"
+          type="button"
+          title="Click to copy"
+        ></button>
+        <div class="quote-meta">
+          <button
+            id="authorBtn"
+            class="link"
+            type="button"
+            title="More by this author"
+          ></button>
+          <button
+            id="likeBtn"
+            class="like"
+            type="button"
+            aria-label="Add to favorites"
+          >
+            ♡
+          </button>
+        </div>
+      </section>
+
+      <section id="favorites" class="favorites" hidden></section>
+
+      <p class="try">Try keywords like:</p>
+      <div id="chips" class="chips"></div>
+    </main>
+
+    <div id="toast" class="toast" role="status">Copied</div>
+    <script src="script.js"></script>
+  </body>
+</html>
